@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALTAR-EGO: Deep-Logic Mirror</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ALTAR-EGO</h1>
+            <p class="tagline">Refleksi Logika Pelajar & Empati Digital</p>
+        </header>
+        
+        <div id="setup-section">
+            <div class="glass-card">
+                <h3>Identify Your Reality 🔍</h3>
+                
+                <div class="input-group">
+                    <label>1. Mental State (Level Kecemasan Akademik/Tugas):</label>
+                    <input type="range" id="mentalInput" min="1" max="10" value="5">
+                    <div class="range-desc"><span>Tenang</span><span>Tertekan</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label>2. Social Battery (Relasi & Circle):</label>
+                    <select id="socialInput">
+                        <option value="90">Didukung (Circle Sehat)</option>
+                        <option value="50">Diabaikan (Merasa Sendiri)</option>
+                        <option value="10">Tertekan (Toxic/Dibandingkan)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>3. Emosi Dominan Saat Ini:</label>
+                    <input type="text" id="emotionInput" placeholder="Contoh: Takut gagal, lelah dibandingin...">
+                </div>
+
+                <div class="input-group">
+                    <label>4. Sumber Tekanan Utama:</label>
+                    <select id="pressureSource">
+                        <option value="internal">Ekspektasi Diri Sendiri</option>
+                        <option value="external">Tuntutan Orang Tua/Guru</option>
+                        <option value="social">Persaingan Media Sosial</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>5. Ceritakan Kejadian Paling Membebani (Refleksi):</label>
+                    <textarea id="reflectionInput" rows="3" placeholder="Tulis satu kegagalan atau konflik yang bikin kepikiran..."></textarea>
+                </div>
+
+                <button onclick="startAnalysis()" class="btn-main">AKTIFKAN CERMIN REFLEKSI 👁️</button>
+            </div>
+        </div>
+
+        <div id="analysis-section" style="display:none;">
+            <div class="mirror-box">
+                <video id="webcam" autoplay playsinline></video>
+                <div class="scan-bar"></div>
+                <div id="scan-text" class="overlay-text">MAPPING CHARACTER LOGIC...</div>
+            </div>
+            
+            <div id="results" class="results-box" style="display:none;">
+                <h2>Deep-Logic Analysis Result</h2>
+                
+                <div class="control-stats">
+                    <div class="stat-item">
+                        <span class="label">Internal Control</span>
+                        <div class="bar-bg"><div id="internalBar" class="bar-fill"></div></div>
+                        <span id="internalPercent" class="val">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">External Influence</span>
+                        <div class="bar-bg"><div id="externalBar" class="bar-fill"></div></div>
+                        <span id="externalPercent" class="val">0%</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="analysisChart"></canvas>
+                </div>
+
+                <div id="suggestionDetail" class="recommendations"></div>
+
+                <button onclick="location.reload()" class="btn-reset">Mulai Refleksi Baru</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
